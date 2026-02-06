@@ -18,11 +18,11 @@ pip install -e .
 
 ## Usage
 
-The project provides a unified CLI via `chai-lab`.
+The project provides a unified CLI via `chai-lab`. This CLI is fully compatible with the official `chai-lab` but includes integrated support for ipSAE.
 
 ### 1. Folding Structures
 
-To fold a complex from a FASTA input:
+Running the fold command will automatically generate Chai-1 predictions **and calculate the ipSAE scores** using the default cutoffs (10.0, 10.0).
 
 ```bash
 chai-lab fold <input_fasta_file> <output_directory>
@@ -32,19 +32,19 @@ Optional flags:
 - `--use-esm-embeddings`: Use pre-calculated ESM embeddings.
 - `--msa-directory`: Specify a local directory for MSAs.
 
-### 2. Calculating ipSAE
+### 2. Manual ipSAE Recalculation
 
-Once you have generated predictions, you can calculate (or recalculate) the ipSAE score using the `ipsae` command:
+While ipSAE is calculated automatically during folding, you can use the `ipsae` command to recalculate metrics with different cutoffs if needed.
 
 ```bash
 chai-lab ipsae <path_to_scores.npz> <path_to_model.cif>
 ```
 
-The default cutoffs are:
+The default cutoffs used are:
 - `pae_cutoff`: 10.0
 - `dist_cutoff`: 10.0
 
-To use custom cutoffs:
+To use custom cutoffs for recalculation:
 
 ```bash
 chai-lab ipsae --pae-cutoff 12.0 --dist-cutoff 8.0 <scores.npz> <model.cif>
